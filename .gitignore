@@ -10,6 +10,7 @@ __pycache__/
 
 # Data (원본·분할·보강 이미지)
 **/data/
+**/dataset/
 
 # Model weights
 **/models/

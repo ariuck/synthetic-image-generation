@@ -1,0 +1,7 @@
+﻿file,asset_set,tag,background,object,class_id,class_name,scale,effective_scale,rotation_limit,rotation_unit,rotation,x_ratio,y_ratio,x1,y1,x2,y2,yolo_x_center,yolo_y_center,yolo_width,yolo_height,global_seed,sample_seed,approved
+synthetic_00001.jpg,main,smoke,bg_010.jpg,drill_002.png,0,drill,0.1947,0.19444,15.0,-0.839474,-12.592,0.069513,0.658168,61,709,266,981,0.151389,0.62639,0.189815,0.201631,42,4200000,pending
+synthetic_00002.jpg,main,smoke,bg_007.jpg,fire_extinguisher_002.png,1,fire_extinguisher,0.17136,0.17109,15.0,-0.949298,-14.239,0.640818,0.162366,829,72,1155,706,0.612724,0.360185,0.201359,0.587037,42,4200001,pending
+synthetic_00003.jpg,main,smoke,bg_006.jpg,wet_floor_sign_003.png,2,wet_floor_sign,0.20875,0.20815,15.0,0.941723,14.126,0.057527,0.561299,74,303,403,844,0.147313,0.531019,0.203212,0.500926,42,4200002,pending
+synthetic_00004.jpg,main,smoke,bg_019.jpg,fire_extinguisher_002.png,1,fire_extinguisher,0.10991,0.10926,15.0,-0.618216,-9.273,0.090276,0.820598,86,962,213,1230,0.138426,0.761111,0.117593,0.186111,42,4200003,pending
+synthetic_00005.jpg,main,smoke,bg_014.jpg,drill_001.png,0,drill,0.15666,0.15617,15.0,0.400675,6.01,0.878028,0.497582,1225,318,1450,758,0.825617,0.498148,0.138889,0.407407,42,4200004,pending
+synthetic_00006.jpg,main,smoke,bg_010.jpg,wet_floor_sign_003.png,2,wet_floor_sign,0.12768,0.12685,15.0,0.952374,14.286,0.623438,0.176521,589,199,724,421,0.60787,0.2298,0.125,0.164566,42,4200005,pending
