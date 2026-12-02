@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+.venv/
+
+# Environment / secrets
+.env
+
+# Data (원본·분할·보강 이미지)
+**/data/
+
+# Model weights
+**/models/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Generated images
+**/results/
+
+# Model cache
+.cache/
+huggingface/
+
+# Editor / OS
+.vscode/
+.DS_Store
+*:Zone.Identifier
