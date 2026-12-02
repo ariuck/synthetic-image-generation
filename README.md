@@ -11,18 +11,49 @@
 
 ## 파이프라인
 
-```
-Real 이미지 ─▶ Split 고정 (Train / Val / Test, seed 42)
-                 │
-                 ├─▶ 01 Augmentation (brightness · rotation · blur · noise) ─┐
-                 ├─▶ 01 VAE (latent 16/32, epoch 비교)                       │
-                 ├─▶ 02 DCGAN / WGAN-GP (Train split으로 학습)               ├─▶ Metadata ─▶ 자동 QA ─▶ Human QA ─▶ 학습 사용 여부 판단
-                 └─▶ 02 Diffusion (SD-Turbo, Prompt · Seed · 조명 변형)      │
-                                                                             │
-                 Leakage 검사 (Train/Val/Test 중복 · 보강 원본 출처) ◀──────┘
+```mermaid
+flowchart LR
+    subgraph src["Source"]
+        real[Real 이미지<br/>Fruits-360 Apple · Banana]
+        assets[배경 JPG +<br/>투명 객체 PNG]
+    end
 
-배경 JPG + 투명 객체 PNG ─▶ 03 Cut-Paste (위치 · 크기 · 회전) ─▶ 이미지 + YOLO Label + Metadata
-                                                                 ─▶ BBox 재시각화 ─▶ Label 자동 검사 ─▶ Human QA
+    split[Split 고정<br/>Train · Val · Test<br/>seed 42]
+
+    subgraph gen["Generation"]
+        direction TB
+        aug[01 Augmentation<br/>brightness · rotation · blur · noise]
+        vae[01 VAE<br/>latent 16 / 32]
+        gan[02 DCGAN · WGAN-GP<br/>Train split 학습]
+        diff[02 Diffusion<br/>SD-Turbo · Prompt · Seed]
+        cp[03 Cut-Paste<br/>위치 · 크기 · 회전]
+    end
+
+    subgraph rec["Record"]
+        meta[Metadata CSV<br/>원본 hash · 조건 · seed]
+        yolo[YOLO Label<br/>class xc yc w h]
+    end
+
+    subgraph qa["Validation"]
+        direction TB
+        leak[Leakage 검사<br/>split 중복 · 보강 원본 출처]
+        auto[자동 QA<br/>파일 · 해시 중복 · Label 형식]
+        gap[Domain Gap 리뷰<br/>Real vs Synthetic]
+        bbox[BBox 재시각화]
+        human[Human QA<br/>approved · needs_review · rejected]
+    end
+
+    decide{학습 데이터<br/>사용 여부}
+
+    real --> split --> aug & vae & gan
+    assets --> cp
+    aug & vae & gan & diff --> meta
+    cp --> meta & yolo
+    split -.-> leak
+    meta --> auto
+    yolo --> bbox --> auto
+    meta --> gap
+    auto & gap & leak --> human --> decide
 ```
 
 | 단계 | 폴더 | 내용 |
