@@ -12,7 +12,7 @@
 ## 파이프라인
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph src["Source"]
         real[Real 이미지<br/>Fruits-360 Apple · Banana]
         assets[배경 JPG +<br/>투명 객체 PNG]
@@ -21,7 +21,7 @@ flowchart LR
     split[Split 고정<br/>Train · Val · Test<br/>seed 42]
 
     subgraph gen["Generation"]
-        direction TB
+        direction LR
         aug[01 Augmentation<br/>brightness · rotation · blur · noise]
         vae[01 VAE<br/>latent 16 / 32]
         gan[02 DCGAN · WGAN-GP<br/>Train split 학습]
@@ -35,7 +35,7 @@ flowchart LR
     end
 
     subgraph qa["Validation"]
-        direction TB
+        direction LR
         leak[Leakage 검사<br/>split 중복 · 보강 원본 출처]
         auto[자동 QA<br/>파일 · 해시 중복 · Label 형식]
         gap[Domain Gap 리뷰<br/>Real vs Synthetic]
