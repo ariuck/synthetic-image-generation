@@ -1,5 +1,22 @@
 # Synthetic Image Generation for Small Vision Datasets
 
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-CUDA-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![diffusers](https://img.shields.io/badge/diffusers-SD--Turbo-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
+![YOLO](https://img.shields.io/badge/YOLO_Label-111F68?style=flat-square&logo=yolo&logoColor=white)
+
+> [포트폴리오 홈](https://github.com/ariuck) · 관련: [OpenCV 머신비전 (Cut-Paste 결함 합성 · Few-shot)](https://github.com/ariuck/subject9_machinevision)
+
+**목차** — [파이프라인](#파이프라인) · [결과](#결과) · [배운 점](#배운-점) · [실행 방법](#실행-방법) · [저장소 구조](#저장소-구조)
+
+| 핵심 결과 | |
+|---|---|
+| 생성 방식 5가지 비교 | Augmentation · VAE · DCGAN · WGAN-GP · SD-Turbo — 학습 데이터로 쓸지 방식별로 판단 |
+| 자동 QA + Leakage | Augmentation 838 / 838 PASS, 원본 hash 기반 split 누수 검사 PASS |
+| Detection 합성 | Cut-Paste로 이미지 + YOLO Label 120장 자동 생성, Label 검사 120 / 120 PASS |
+| Human QA로 드러난 문제 | 자동 검사는 모두 통과했지만 사람 검수 승인 1 / 20 → 장면 맥락 조건의 필요성 확인 |
+
 적은 수의 실제 이미지(클래스당 약 400장)로 **학습용 합성 이미지를 만들고, 그 이미지를 학습에 써도 되는지 검증하는 파이프라인**을 구현한 프로젝트입니다.
 고전적인 Augmentation부터 VAE · GAN(DCGAN, WGAN-GP) · 사전학습 Diffusion(SD-Turbo)까지 생성 방식을 단계적으로 비교하고,
 **Cut-Paste 합성으로 Detection용 이미지와 YOLO BBox Label을 함께 자동 생성**하는 단계까지 확장했습니다.
